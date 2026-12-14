@@ -1,0 +1,24 @@
+{
+  "topicId": "android",
+  "topicName": "Android",
+  "subtopics": [
+    {
+      "id": "android_fundamentals",
+      "name": "Android Fundamentals",
+      "questions": [
+        {
+          "id": 1,
+          "question": "Which component represents a single screen in Android?",
+          "options": [
+            "Service",
+            "Activity",
+            "BroadcastReceiver",
+            "ContentProvider"
+          ],
+          "correctAnswer": 1,
+          "explanation": "An Activity represents a screen that users can interact with."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "topics": [
+    {
+      "id": "android",
+      "name": "Android",
+      "description": "Android application development",
+      "icon": "android",
+      "questionCount": 50,
+      "file": "Android.json"
+    },
+    {
+      "id": "kotlin",
+      "name": "Kotlin",
+      "description": "Kotlin programming language",
+      "icon": "code",
+      "questionCount": 50,
+      "file": "Kotlin.json"
+    },
+    {
+      "id": "ios",
+      "name": "iOS",
+      "description": "iOS application development",
+      "icon": "apple",
+      "questionCount": 50,
+      "file": "iOS.json"
+    },
+    {
+      "id": "java",
+      "name": "Java",
+      "description": "Java programming language",
+      "icon": "coffee",
+      "questionCount": 50,
+      "file": "Java.json"
+    }
+  ]
+}
