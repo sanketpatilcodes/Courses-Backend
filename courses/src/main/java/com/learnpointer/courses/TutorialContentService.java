@@ -92,27 +92,28 @@ public class TutorialContentService {
 					"Interview content could not be read", exception);
 		}
 
-		public List<QuizTopic> findQuizTopics() {
-			return readJson(quizRoot.resolve("Topics.json"), QuizTopicsDocument.class).topics();
-		}
-
-		public QuizDocument findQuizTopic(String topicId) {
-			QuizTopic topic = findQuizTopics().stream()
-					.filter(candidate -> candidate.id().equals(topicId))
-					.findFirst()
-					.orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Quiz topic not found"));
-			Path quizFile = quizRoot.resolve(topic.file()).normalize();
-			if (!quizFile.startsWith(quizRoot) || !Files.isRegularFile(quizFile)) {
-				throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Quiz content file not found");
-			}
-			return readJson(quizFile, QuizDocument.class);
-		}
 		try {
 			return objectMapper.readValue(interviewFile.toFile(), InterviewDocument.class);
 		} catch (IOException exception) {
 			throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR,
 					"Interview content could not be parsed", exception);
 		}
+	}
+
+	public List<QuizTopic> findQuizTopics() {
+		return readJson(quizRoot.resolve("Topics.json"), QuizTopicsDocument.class).topics();
+	}
+
+	public QuizDocument findQuizTopic(String topicId) {
+		QuizTopic topic = findQuizTopics().stream()
+				.filter(candidate -> candidate.id().equals(topicId))
+				.findFirst()
+				.orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Quiz topic not found"));
+		Path quizFile = quizRoot.resolve(topic.file()).normalize();
+		if (!quizFile.startsWith(quizRoot) || !Files.isRegularFile(quizFile)) {
+			throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Quiz content file not found");
+		}
+		return readJson(quizFile, QuizDocument.class);
 	}
 
 	public List<Tutorial> findAll() {
@@ -240,21 +241,22 @@ public class TutorialContentService {
 					"Interview folders could not be read", exception);
 		}
 
-		private <T> T readJson(Path file, Class<T> type) {
-			try {
-				return objectMapper.readValue(file.toFile(), type);
-			} catch (IOException exception) {
-				if (!Files.exists(file)) {
-					throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Quiz content file not found", exception);
-				}
-				throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR,
-						"Quiz content could not be parsed", exception);
-			}
-		}
 		if (!platform.startsWith(interviewsRoot)) {
 			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid content path");
 		}
 		return platform;
+	}
+
+	private <T> T readJson(Path file, Class<T> type) {
+		try {
+			return objectMapper.readValue(file.toFile(), type);
+		} catch (IOException exception) {
+			if (!Files.exists(file)) {
+				throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Quiz content file not found", exception);
+			}
+			throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR,
+					"Quiz content could not be parsed", exception);
+		}
 	}
 
 	private Path sectionDirectoryFor(String sectionSlug) {
